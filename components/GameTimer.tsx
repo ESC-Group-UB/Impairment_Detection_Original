@@ -17,6 +17,12 @@ export function GameTimer({time = 30, onTimeUp}: {time?:number, onTimeUp:() => v
         return () => clearInterval(timer);
     }, [timeLeft]);
 
+    const getTimeLeft = () => {
+        return timeLeft;
+    }
+
+
+
     return (
         <View style={styles.timerContainer}>
             <Text style={styles.timerText}>{timeLeft}s</Text>

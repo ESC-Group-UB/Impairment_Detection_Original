@@ -2,6 +2,7 @@ import DashboardHeader from "@/components/DashboardHeader";
 import StroopBrick from "@/components/StroopBrick";
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
+import { useEffect } from "react";
 import { Dimensions, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 const { width, height } = Dimensions.get("window");
@@ -10,6 +11,11 @@ export default function AccuracyScreen() {
   const router = useRouter();
   const { game } = useLocalSearchParams();
   const data = gameData[game as string];
+
+  useEffect(() => {
+    console.log("Game param:", game);
+    console.log("Resolved game data:", data);
+  }, [game]);
 
   return (
       <ScrollView contentContainerStyle={styles.scrollScreen}>
@@ -180,4 +186,13 @@ const gameData: any = {
         <Ionicons name="eye-outline" size={width * 0.2} color="black" />
     ),
   },
+  "typing-challenge": {
+    title: "Typing Challenge",
+    description:
+        "Type the words that appear on the screen as quickly and accurately as possible. This test measures typing speed and accuracy.",
+    startRoute: "/(tabs)/(stack)/TypingChallenge/TypingChallengeGame",
+    topContent: (
+        <Text style={styles.twisterText}>The quick brown fox jumps over the lazy dog</Text>
+    ),
+  }
 };
