@@ -13,7 +13,6 @@ export default function StroopNamingGame() {
     const [options, setGameOptions] = useState<string[]>([]);
     const [score, setScore] = useState(0);
     const [gameStarted, setGameStarted] = useState(false); // Track if game has started
-    const [finalScore, setFinalScore] = useState(0);
     const [gameDuration] = useState(30); // Set the game duration in seconds
 
     const parse_game_gen = () => {
@@ -37,8 +36,7 @@ export default function StroopNamingGame() {
     };
 
     const gameOver = () => {
-        setFinalScore(score);
-        alert("Game Over! You Scored " + finalScore + " Points!");
+        alert("Game Over! You Scored " + score + " Points!");
         // Reset the game state after the alert is dismissed
         setTimeout(() => {
             setGameStarted(false); // Reset game state

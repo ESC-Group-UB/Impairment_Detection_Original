@@ -180,4 +180,22 @@ const gameData: any = {
         <Ionicons name="eye-outline" size={width * 0.2} color="black" />
     ),
   },
+  "choice-reaction": {
+    title: "Choice Reaction Game",
+    description:
+        "You will be shown a series of visual stimuli and asked to respond as quickly and accurately as possible. This test measures reaction time and decision-making speed.",
+    startRoute: "/(tabs)/(stack)/ChoiceReaction/ChoiceReactionGame",
+    topContent: (
+        <Text style={styles.twisterText}>She sells{"\n"}seashell by{"\n"}the seashore</Text>
+    ),
+  },
+  "typing-challenge": {
+    title: "Typing Challenge",
+    description:
+        "You will be shown a series of visual stimuli and asked to respond as quickly and accurately as possible. This test measures reaction time and decision-making speed.",
+    startRoute: "/(tabs)/(stack)/TypingChallenge/TypingChallengeGame",
+    topContent: (
+        <Text style={styles.twisterText}>She sells{"\n"}seashell by{"\n"}the seashore</Text>
+    ),
+  },
 };
